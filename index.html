@@ -10,7 +10,6 @@
         * { box-sizing: border-box; transition: all 0.1s ease; }
         body { font-family: 'Inter', sans-serif; background-color: var(--bg); color: var(--text); margin: 0; display: flex; height: 100vh; overflow: hidden; }
         
-        /* Sidebar */
         .sidebar { width: 340px; background: var(--sidebar); border-right: 1px solid rgba(212, 175, 55, 0.1); display: flex; flex-direction: column; padding: 25px; box-shadow: 10px 0 30px rgba(0,0,0,0.5); }
         .tool-name { font-family: 'Cinzel', serif; color: var(--accent); text-align: center; letter-spacing: 3px; margin-bottom: 30px; }
         
@@ -28,7 +27,6 @@
         .calc-item:hover .btn-inline-delete { opacity: 1; }
         .btn-inline-delete:hover { color: var(--danger); background: rgba(255, 77, 77, 0.1); }
 
-        /* Main Area */
         .main { flex: 1; padding: 40px; overflow-y: auto; background: radial-gradient(circle at 70% 20%, #151025 0%, #050508 100%); }
         .editor-card { max-width: 900px; margin: 0 auto; background: var(--panel); border-radius: 20px; padding: 40px; border: 1px solid rgba(255,255,255,0.05); box-shadow: 0 25px 50px rgba(0,0,0,0.6); }
         
@@ -36,7 +34,7 @@
         .individual-total { font-family: 'Cinzel'; color: var(--accent); font-size: 2.2rem; }
         .section-title { display: flex; align-items: center; color: var(--accent); font-size: 0.75rem; font-weight: 800; text-transform: uppercase; margin: 30px 0 15px; border-left: 3px solid var(--primary); padding-left: 10px; }
         
-        input, select { background: #09090d; border: 1px solid #1f1f2e; border-radius: 8px; color: white; padding: 12px; font-size: 0.9rem; outline: none; width: 100%; }
+        input, select { background: #09090d; border: 1px solid #1f1f2e; border-radius: 8px; color: white; padding: 12px; font-size: 0.85rem; outline: none; width: 100%; }
         input:focus { border-color: var(--accent); }
         label { display: block; font-size: 0.6rem; color: var(--text-dim); text-transform: uppercase; margin-bottom: 5px; font-weight: 700; letter-spacing: 1px; }
         
@@ -47,15 +45,10 @@
         
         .output-box { margin-top: 40px; background: #000; border-radius: 12px; padding: 25px; border: 1px solid #1a1a1a; }
         #bbCodeDisplay { color: #888; font-size: 0.85rem; font-family: monospace; line-height: 1.6; }
-        .dynamic-row { display: flex; gap: 10px; margin-bottom: 10px; }
+        .dynamic-row { display: flex; gap: 10px; margin-bottom: 10px; align-items: flex-end; }
 
-        /* Custom Popup/Toast */
-        #custom-popup { position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-100px); background: linear-gradient(135deg, #12121a 0%, #050508 100%); border: 1px solid var(--accent); padding: 15px 30px; border-radius: 50px; color: var(--accent); font-family: 'Cinzel'; font-size: 0.8rem; z-index: 1000; box-shadow: 0 10px 30px rgba(0,0,0,0.8), 0 0 15px var(--primary-glow); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); display: flex; align-items: center; gap: 10px; }
+        #custom-popup { position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-100px); background: #12121a; border: 1px solid var(--accent); padding: 15px 30px; border-radius: 50px; color: var(--accent); font-family: 'Cinzel'; font-size: 0.8rem; z-index: 1000; transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); display: flex; align-items: center; gap: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.8); }
         #custom-popup.show { transform: translateX(-50%) translateY(0); }
-        #custom-popup .icon { color: var(--primary); font-size: 1.2rem; }
-
-        .work-in-progress { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 60px; color: var(--text-dim); border: 1px dashed #333; border-radius: 20px; opacity: 0.6; }
-        .work-in-progress span { font-family: 'Cinzel'; font-size: 1.5rem; letter-spacing: 5px; color: var(--accent); margin-bottom: 10px; }
 
         ::-webkit-scrollbar { width: 6px; }
         ::-webkit-scrollbar-thumb { background: #222; border-radius: 10px; }
@@ -63,7 +56,7 @@
 </head>
 <body>
 
-<div id="custom-popup"><span class="icon">✨</span> <span id="popup-text">Copiado com sucesso!</span></div>
+<div id="custom-popup"><span id="popup-text">Copiado!</span></div>
 
 <div class="sidebar">
     <div class="tool-name">GOLDEN AGE<br><small>Grimório Digital</small></div>
@@ -89,26 +82,32 @@
             <div class="section-title"><span>Base do Ataque</span></div>
             <div class="dynamic-row">
                 <div style="flex:1"><label>DANO BASE</label><input type="number" id="baseVal" oninput="syncData()"></div>
-                <div style="flex:1"><label>MULT. HIPERCONJURAÇÃO</label><input type="number" id="hiperMult" value="1" min="1" oninput="syncData()"></div>
+                <div style="flex:1"><label>HIPERCONJURAÇÃO (X)</label><input type="number" id="hiperMult" value="1" min="1" oninput="syncData()"></div>
             </div>
         </div>
 
-        <div id="inputsDefesa" style="display:none;">
-            <div class="work-in-progress">
-                <span>[Em obras]</span>
-                <p>O sistema de defesa está sendo reescrito pelos anciões.</p>
-            </div>
+        <div id="inputsDefesa" style="display:none; text-align: center; padding: 40px; border: 1px dashed #333; border-radius: 15px;">
+            <h2 style="font-family: 'Cinzel'; color: var(--accent);">[EM OBRAS]</h2>
+            <p>O misticismo defensivo está sendo recalibrado.</p>
         </div>
 
         <div id="commonInputs">
             <div class="section-title"><span>Atributos</span> <button class="btn btn-mini" style="margin-left:auto" onclick="addRow('attributes')">+ ADD</button></div>
             <div id="attributesContainer"></div>
+
             <div class="section-title"><span>Aptidões</span> <button class="btn btn-mini" style="margin-left:auto" onclick="addRow('aptitudes')">+ ADD</button></div>
             <div id="aptitudesContainer"></div>
+
             <div class="section-title"><span>Modificadores</span></div>
             <div class="dynamic-row">
-                <div style="flex:1"><button class="btn btn-mini" style="width:100%; margin-bottom:10px" onclick="addRow('flats')">+ BÔNUS FIXO</button><div id="flatsContainer"></div></div>
-                <div style="flex:1"><button class="btn btn-mini" style="width:100%; margin-bottom:10px" onclick="addRow('percs')">+ PORCENTAGEM (%)</button><div id="percsContainer"></div></div>
+                <div style="flex:1">
+                    <button class="btn btn-mini" style="width:100%; margin-bottom:10px" onclick="addRow('flats')">+ BÔNUS FIXO</button>
+                    <div id="flatsContainer"></div>
+                </div>
+                <div style="flex:1">
+                    <button class="btn btn-mini" style="width:100%; margin-bottom:10px" onclick="addRow('percs')">+ PORCENTAGEM (%)</button>
+                    <div id="percsContainer"></div>
+                </div>
             </div>
         </div>
 
@@ -119,7 +118,7 @@
 
         <div class="output-box">
             <div id="bbCodeDisplay">...</div>
-            <button class="btn btn-gold" onclick="copyResult()">Copiar BBCode (Linha Única)</button>
+            <button class="btn btn-gold" onclick="copyResult()">Copiar BBCode</button>
         </div>
     </div>
 </div>
@@ -128,116 +127,117 @@
     const APT_DATA = { "Espadas Longas": 35, "Machados Longos": 45, "Martelos Longos": 55, "Clavas": 30, "Arcos Longos": 40, "Combate Desarmado": 25, "Espadas Curtas": 25, "Adagas": 20, "Lâminas Duplas": 25, "Arcos Curtos": 30, "Balestras": 30, "Machados Curtos": 30, "Martelos Curtos": 35, "Lanças": 35, "Foices": 35, "Bastões": 25, "Correntes e Kusarigama": 30, "Arremesso de Armas": 20, "Pistolas/Revólveres": 40, "Espingardas": 60, "Rifles de Precisão": 85, "Rifles de Assalto": 65, "Submetralhadoras": 45, "Metralhadoras Leves": 40, "Feitiços": 25, "Barreiras": 25, "Técnica Reversa": 20, "Resistência": 20 };
     let mode = 'ataque', dataStore = { ataque: [], defesa: [] }, currentIndex = -1;
 
-    function showPopup(text) {
-        const p = document.getElementById('custom-popup');
-        document.getElementById('popup-text').innerText = text;
-        p.classList.add('show');
-        setTimeout(() => p.classList.remove('show'), 3000);
-    }
+    function showPopup(t) { const p = document.getElementById('custom-popup'); document.getElementById('popup-text').innerText = t; p.classList.add('show'); setTimeout(() => p.classList.remove('show'), 2000); }
 
     function switchTab(t) { 
-        mode = t; 
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        mode = t; document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
         document.getElementById('tab' + t.charAt(0).toUpperCase() + t.slice(1)).classList.add('active');
-        
         document.getElementById('inputsDmg').style.display = t === 'ataque' ? 'block' : 'none';
-        document.getElementById('modAtaque').style.display = t === 'ataque' ? 'flex' : 'none';
         document.getElementById('inputsDefesa').style.display = t === 'defesa' ? 'block' : 'none';
-        
-        // Esconde inputs de atributos se estiver em defesa
         document.getElementById('commonInputs').style.display = t === 'ataque' ? 'block' : 'none';
-        
-        currentIndex = -1; 
-        document.getElementById('editor').style.display = 'none'; 
-        renderSidebar(); 
+        document.getElementById('modAtaque').style.display = t === 'ataque' ? 'flex' : 'none';
+        currentIndex = -1; document.getElementById('editor').style.display = 'none'; renderSidebar(); 
     }
 
     function createNewCalc() { 
-        if (mode === 'defesa') {
-            showPopup("Aba de defesa desabilitada!");
-            return;
-        }
+        if(mode==='defesa') return showPopup("Aba em obras!");
         dataStore[mode].push({ id: Date.now(), name: 'Nova Ação', enabled: true, base: 0, hiper: 1, attributes: [], aptitudes: [], flats: [], percs: [], crit: false, kokusen: false }); 
-        renderSidebar(); 
-        selectCalc(dataStore[mode].length - 1); 
+        renderSidebar(); selectCalc(dataStore[mode].length - 1); 
     }
 
     function selectCalc(idx) { 
         currentIndex = idx; const c = dataStore[mode][idx]; if(!c) return;
-        document.getElementById('editor').style.display = 'block'; 
-        document.getElementById('actionName').value = c.name; 
-        
-        if(mode === 'ataque') { 
-            document.getElementById('baseVal').value = c.base; 
-            document.getElementById('hiperMult').value = c.hiper; 
-            document.getElementById('isCrit').checked = c.crit; 
-            document.getElementById('isKokusen').checked = c.kokusen; 
-        } 
+        document.getElementById('editor').style.display = 'block'; document.getElementById('actionName').value = c.name; 
+        if(mode === 'ataque') { document.getElementById('baseVal').value = c.base; document.getElementById('hiperMult').value = c.hiper; document.getElementById('isCrit').checked = c.crit; document.getElementById('isKokusen').checked = c.kokusen; } 
         renderRows('attributes'); renderRows('aptitudes'); renderRows('flats'); renderRows('percs'); renderSidebar(); 
     }
 
     function syncData() { 
         if(currentIndex === -1) return; const c = dataStore[mode][currentIndex]; c.name = document.getElementById('actionName').value; 
-        if(mode === 'ataque') { 
-            c.base = parseFloat(document.getElementById('baseVal').value) || 0; 
-            c.hiper = parseFloat(document.getElementById('hiperMult').value) || 1; 
-            c.crit = document.getElementById('isCrit').checked; 
-            c.kokusen = document.getElementById('isKokusen').checked; 
-        } 
+        if(mode === 'ataque') { c.base = parseFloat(document.getElementById('baseVal').value) || 0; c.hiper = parseFloat(document.getElementById('hiperMult').value) || 1; c.crit = document.getElementById('isCrit').checked; c.kokusen = document.getElementById('isKokusen').checked; } 
         updateFullOutput(); 
     }
 
     function renderRows(type) { 
         const cont = document.getElementById(type + 'Container'); cont.innerHTML = ''; 
-        if (!dataStore[mode][currentIndex]) return;
         dataStore[mode][currentIndex][type].forEach((item, i) => { 
             const div = document.createElement('div'); div.className = 'dynamic-row'; 
-            if(type === 'attributes') { div.innerHTML = `<div style="flex:1"><select onchange="updateVal(${i},'attributes','name',this.value)"><option value="Inteligência" ${item.name==='Inteligência'?'selected':''}>INT</option><option value="Força" ${item.name==='Força'?'selected':''}>FOR</option><option value="Destreza" ${item.name==='Destreza'?'selected':''}>DES</option></select></div><div style="flex:1"><input type="number" value="${item.val}" oninput="updateVal(${i},'attributes','val',this.value)"></div><div style="flex:1"><input type="number" value="${item.mult}" oninput="updateVal(${i},'attributes','mult',this.value)"></div>`; } 
-            else if(type === 'aptitudes') { let opts = Object.keys(APT_DATA).map(k => `<option value="${k}" ${item.name===k?'selected':''}>${k}</option>`).join(''); div.innerHTML = `<div style="flex:2"><select onchange="updateAptName(${i}, this.value)">${opts}</select></div><div style="flex:1"><input type="number" value="${item.lvl}" oninput="updateVal(${i},'aptitudes','lvl',this.value)"></div>`; } 
-            else { div.innerHTML = `<div style="flex:2"><input type="text" value="${item.name}" oninput="updateVal(${i},'${type}','name',this.value)"></div><div style="flex:1"><input type="number" value="${item.val}" oninput="updateVal(${i},'${type}','val',this.value)"></div>`; } 
+            if(type === 'attributes') { div.innerHTML = `<div style="flex:1"><label>TIPO</label><select onchange="updateVal(${i},'attributes','name',this.value)"><option value="Inteligência" ${item.name==='Inteligência'?'selected':''}>INT</option><option value="Força" ${item.name==='Força'?'selected':''}>FOR</option><option value="Destreza" ${item.name==='Destreza'?'selected':''}>DES</option></select></div><div style="flex:1"><label>VALOR</label><input type="number" value="${item.val}" oninput="updateVal(${i},'attributes','val',this.value)"></div><div style="flex:1"><label>Bonus do atr</label><input type="number" value="${item.mult}" oninput="updateVal(${i},'attributes','mult',this.value)"></div>`; } 
+            else if(type === 'aptitudes') { let opts = Object.keys(APT_DATA).map(k => `<option value="${k}" ${item.name===k?'selected':''}>${k}</option>`).join(''); div.innerHTML = `<div style="flex:2"><label>APTIDÃO</label><select onchange="updateAptName(${i}, this.value)">${opts}</select></div><div style="flex:1"><label>NÍVEL</label><input type="number" value="${item.lvl}" oninput="updateVal(${i},'aptitudes','lvl',this.value)"></div>`; } 
+            else if(type === 'flats') { div.innerHTML = `<div style="flex:2"><label>NOME</label><input type="text" value="${item.name}" oninput="updateVal(${i},'flats','name',this.value)"></div><div style="flex:1"><label>VALOR</label><input type="number" value="${item.val}" oninput="updateVal(${i},'flats','val',this.value)"></div>`; }
+            else if(type === 'percs') { div.innerHTML = `<div style="flex:2"><label>PASSIVA</label><input type="text" value="${item.name}" oninput="updateVal(${i},'percs','name',this.value)"></div><div style="flex:1"><label>%</label><input type="number" value="${item.val}" oninput="updateVal(${i},'percs','val',this.value)"></div><div style="flex:1.2"><label>ALVO</label><select onchange="updateVal(${i},'percs','target',this.value)"><option value="total" ${item.target==='total'?'selected':''}>DANO FINAL</option><option value="attr" ${item.target==='attr'?'selected':''}>DO ATTR</option></select></div>`; }
             const del = document.createElement('button'); del.className = 'btn-mini'; del.innerHTML = '✕'; del.style.color = 'var(--danger)'; del.onclick = () => { dataStore[mode][currentIndex][type].splice(i, 1); selectCalc(currentIndex); }; div.appendChild(del); cont.appendChild(div); 
         }); 
     }
 
-    function updateVal(i, type, f, v) { dataStore[mode][currentIndex][type][i][f] = (f==='name') ? v : parseFloat(v) || 0; updateFullOutput(); }
+    function updateVal(i, type, f, v) { dataStore[mode][currentIndex][type][i][f] = (f==='name' || f==='target') ? v : parseFloat(v) || 0; updateFullOutput(); }
     function updateAptName(i, n) { dataStore[mode][currentIndex].aptitudes[i].name = n; dataStore[mode][currentIndex].aptitudes[i].bonus = APT_DATA[n]; selectCalc(currentIndex); }
-    function addRow(t) { const c = dataStore[mode][currentIndex]; if(t === 'attributes') c.attributes.push({name: 'Força', val: 0, mult: 10}); if(t === 'aptitudes') c.aptitudes.push({name: 'Combate Desarmado', lvl: 0, bonus: 25}); if(t === 'flats') c.flats.push({name: '', val: 0}); if(t === 'percs') c.percs.push({name: '', val: 0}); selectCalc(currentIndex); }
+    function addRow(t) { const c = dataStore[mode][currentIndex]; if(t === 'attributes') c.attributes.push({name: 'Força', val: 0, mult: 10}); if(t === 'aptitudes') c.aptitudes.push({name: 'Combate Desarmado', lvl: 0, bonus: 25}); if(t === 'flats') c.flats.push({name: '', val: 0}); if(t === 'percs') c.percs.push({name: '', val: 0, target: 'total'}); selectCalc(currentIndex); }
 
     function updateFullOutput() { 
         let atkLines = [];
         dataStore['ataque'].filter(c => c.enabled).forEach(c => {
-            let attrSum = c.attributes.reduce((a, b) => a + (b.val * b.mult), 0);
+            let attrRaw = c.attributes.reduce((a, b) => a + (b.val * b.mult), 0);
+            
+            // Cálculo dos bônus de atributo específicos
+            let attrBonusDetails = [];
+            let attrBonusSum = 0;
+            c.percs.filter(p => p.target === 'attr' && p.val > 0).forEach(p => {
+                let val = Math.floor(attrRaw * (p.val/100));
+                attrBonusSum += val;
+                attrBonusDetails.push(`${p.val}% de ${p.name}`);
+            });
+
+            // Soma Bruta do Bloco de Atributos
+            let attrTotalBlock = attrRaw + attrBonusSum;
+
             let aptSum = c.aptitudes.reduce((a, b) => a + (b.lvl * b.bonus), 0);
             let flatSum = c.flats.reduce((a, b) => a + b.val, 0);
-            let percSum = c.percs.reduce((a, b) => a + b.val, 0);
-            let totalPercAtk = percSum + (c.hiper - 1) * 20;
-            let total = (c.base + attrSum + aptSum + flatSum) * (1 + (totalPercAtk / 100));
+            
+            // Modificadores de Dano Final
+            let percTotalMult = c.percs.filter(p => p.target === 'total').reduce((a, b) => a + b.val, 0);
+            let hiperPerc = (c.hiper - 1) * 20;
+            
+            // Montante Bruto Total (Base + Atributos Combinados + Aptidões + Fixos)
+            let rawTotal = c.base + attrTotalBlock + aptSum + flatSum;
+            
+            // Aplicar Multiplicadores Finais
+            let total = rawTotal * (1 + ((percTotalMult + hiperPerc) / 100));
+            
             let mult = 1, multLabel = "";
-            if(c.kokusen) { mult = 2.5; multLabel = " x 2,5 kokusen"; } else if(c.crit) { mult = 2; multLabel = " x 2 crítico"; }
+            if(c.kokusen) { mult = 2.5; multLabel = " x 2,5 Kokusen"; } else if(c.crit) { mult = 2; multLabel = " x 2 Crítico"; }
             total *= mult;
 
-            let p = [`${c.base} dano base`];
-            c.attributes.forEach(a => { if(a.val > 0) p.push(`${a.val * a.mult} ${a.name.toLowerCase()}`); });
+            // --- CONSTRUÇÃO DO BBCODE DISCRIMINADO ---
+            let p = [`${c.base} base`];
+
+            // Bloco de Atributo Discriminado: (Valor + % Passiva = Total)
+            if (attrRaw > 0) {
+                if (attrBonusSum > 0) {
+                    p.push(`[${attrRaw} atributos + (${attrBonusDetails.join(" + ")}) = ${attrTotalBlock}]`);
+                } else {
+                    p.push(`${attrRaw} atributos`);
+                }
+            }
+
             c.aptitudes.forEach(a => { if(a.lvl * a.bonus > 0) p.push(`${a.lvl * a.bonus} ${a.name.toLowerCase()}`); });
             c.flats.forEach(f => { if(f.val > 0) p.push(`${f.val} ${f.name.toLowerCase()}`); });
-            c.percs.forEach(pr => { if(pr.val > 0) p.push(`${pr.val}% ${pr.name.toLowerCase()}`); });
-            if(c.hiper > 1) p.push(`${(c.hiper - 1) * 20}% hiperconjuração x${c.hiper}`);
 
-            atkLines.push(`• ${Math.floor(total).toLocaleString('pt-BR')} de dano do ${c.name} (${p.join(" + ")}${multLabel})`);
+            // Bônus de Dano Final no fim da lista interna
+            c.percs.filter(pr => pr.target === 'total' && pr.val > 0).forEach(pr => {
+                p.push(`${pr.val}% ${pr.name.toLowerCase()}`);
+            });
+            if(c.hiper > 1) p.push(`${hiperPerc}% hiperconjuração x${c.hiper}`);
+
+            atkLines.push(`${Math.floor(total).toLocaleString('pt-BR')} de dano do ${c.name} (${p.join(" + ")}${multLabel})`);
         });
 
-        document.getElementById('bbCodeDisplay').innerHTML = (atkLines.join("<br>") ) || "...";
-        localStorage.setItem('GA_SAVE_V6_NEW', JSON.stringify(dataStore));
-        
-        let activeC = dataStore[mode][currentIndex];
-        if(activeC && mode === 'ataque') {
-            let aSum = activeC.attributes.reduce((a, b) => a + (b.val * b.mult), 0);
-            let apSum = activeC.aptitudes.reduce((a, b) => a + (b.lvl * b.bonus), 0);
-            let fSum = activeC.flats.reduce((a, b) => a + b.val, 0);
-            let pSum = activeC.percs.reduce((a, b) => a + b.val, 0);
-            let activeTotal = Math.floor((activeC.base + aSum + apSum + fSum) * (1 + ((pSum + (activeC.hiper - 1) * 20) / 100)) * (activeC.kokusen ? 2.5 : (activeC.crit ? 2 : 1)));
-            document.getElementById('valTotal').innerText = activeTotal.toLocaleString('pt-BR');
+        document.getElementById('bbCodeDisplay').innerHTML = atkLines.join("; <br>") || "...";
+        if(currentIndex !== -1) {
+            let res = document.getElementById('bbCodeDisplay').innerText.split(' ')[0];
+            document.getElementById('valTotal').innerText = res || "0";
         }
+        localStorage.setItem('GA_SAVE_V11', JSON.stringify(dataStore));
     }
 
     function renderSidebar() { 
@@ -245,36 +245,18 @@
         dataStore[mode].forEach((c, i) => { 
             const div = document.createElement('div'); div.className = `calc-item ${i === currentIndex ? 'active' : ''}`; 
             div.innerHTML = `<div class="drag-handle" draggable="true">⠿</div><div class="item-main-click" onclick="selectCalc(${i})"><input type="checkbox" ${c.enabled ? 'checked' : ''} onclick="event.stopPropagation()" onchange="toggleEnabled(${i})"><span style="flex:1">${c.name}</span></div><div class="btn-inline-delete" onclick="event.stopPropagation(); deleteDirect(${i})">✕</div>`; 
-            const handle = div.querySelector('.drag-handle');
-            handle.ondragstart = (e) => { e.dataTransfer.setData('text/plain', i); };
+            div.querySelector('.drag-handle').ondragstart = (e) => e.dataTransfer.setData('text/plain', i);
             div.ondragover = (e) => e.preventDefault(); 
             div.ondrop = (e) => { const from = e.dataTransfer.getData('text/plain'); const item = dataStore[mode].splice(from, 1)[0]; dataStore[mode].splice(i, 0, item); renderSidebar(); updateFullOutput(); }; 
             list.appendChild(div); 
         }); 
-        updateFullOutput(); 
     }
 
-    function deleteDirect(i) { 
-        dataStore[mode].splice(i, 1); 
-        if(currentIndex === i) { currentIndex = -1; document.getElementById('editor').style.display = 'none'; } 
-        renderSidebar(); 
-        showPopup("Ação deletada!");
-    }
-
+    function deleteDirect(i) { dataStore[mode].splice(i, 1); if(currentIndex === i) { currentIndex = -1; document.getElementById('editor').style.display = 'none'; } renderSidebar(); showPopup("Removido!"); }
     function toggleEnabled(i) { dataStore[mode][i].enabled = !dataStore[mode][i].enabled; updateFullOutput(); }
+    function copyResult() { navigator.clipboard.writeText(document.getElementById('bbCodeDisplay').innerText.replace(/\n/g, " ")); showPopup("Copiado!"); }
     
-    function copyResult() { 
-        const display = document.getElementById('bbCodeDisplay');
-        let text = "[b]Danos Causados:[/b]<br>" + display.innerHTML;
-        navigator.clipboard.writeText(text.replace(/<br\s*\/?>/gi, "\n")); 
-        showPopup("BBCode copiado!"); 
-    }
-    
-    window.onload = () => { 
-        const s = localStorage.getItem('GA_SAVE_V6_NEW'); 
-        if(s) dataStore = JSON.parse(s); 
-        renderSidebar(); 
-    };
+    window.onload = () => { const s = localStorage.getItem('GA_SAVE_V11'); if(s) dataStore = JSON.parse(s); renderSidebar(); };
 </script>
 </body>
 </html>
