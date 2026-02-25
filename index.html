@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Golden Age - Ajudante do Feiticeiro</title>
+    <title>Golden Age - Grimório do Feiticeiro</title>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;900&family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
     <style>
         :root { --bg: #050508; --sidebar: #0a0a0f; --panel: #12121a; --primary: #8a2be2; --primary-glow: rgba(138, 43, 226, 0.3); --accent: #d4af37; --accent-low: rgba(212, 175, 55, 0.1); --text: #e0e0e0; --text-dim: #666; --danger: #ff4d4d; }
@@ -47,7 +47,7 @@
         #bbCodeDisplay { color: #888; font-size: 0.85rem; font-family: monospace; line-height: 1.6; }
         .dynamic-row { display: flex; gap: 10px; margin-bottom: 10px; align-items: flex-end; }
 
-        #custom-popup { position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-100px); background: #12121a; border: 1px solid var(--accent); padding: 15px 30px; border-radius: 50px; color: var(--accent); font-family: 'Cinzel'; font-size: 0.8rem; z-index: 1000; transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); display: flex; align-items: center; gap: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.8); }
+        #custom-popup { position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-100px); background: #12121a; border: 1px solid var(--accent); padding: 15px 30px; border-radius: 50px; color: var(--accent); font-family: 'Cinzel'; font-size: 0.8rem; z-index: 1000; transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); display: flex; align-items: center; gap: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.8); pointer-events: none; }
         #custom-popup.show { transform: translateX(-50%) translateY(0); }
 
         ::-webkit-scrollbar { width: 6px; }
@@ -56,7 +56,7 @@
 </head>
 <body>
 
-<div id="custom-popup"><span id="popup-text">Copiado!</span></div>
+<div id="custom-popup"><span id="popup-text">Ação Concluída</span></div>
 
 <div class="sidebar">
     <div class="tool-name">GOLDEN AGE<br><small>Grimório Digital</small></div>
@@ -82,13 +82,13 @@
             <div class="section-title"><span>Base do Ataque</span></div>
             <div class="dynamic-row">
                 <div style="flex:1"><label>DANO BASE</label><input type="number" id="baseVal" oninput="syncData()"></div>
-                <div style="flex:1"><label>HIPERCONJURAÇÃO (X)</label><input type="number" id="hiperMult" value="1" min="1" oninput="syncData()"></div>
+                <div style="flex:1"><label>HIPERCONJURAÇÃO (Vezes)</label><input type="number" id="hiperMult" value="1" min="1" oninput="syncData()"></div>
             </div>
         </div>
 
-        <div id="inputsDefesa" style="display:none; text-align: center; padding: 40px; border: 1px dashed #333; border-radius: 15px;">
-            <h2 style="font-family: 'Cinzel'; color: var(--accent);">[EM OBRAS]</h2>
-            <p>O misticismo defensivo está sendo recalibrado.</p>
+        <div id="inputsDefesa" style="display:none; text-align: center; padding: 60px; border: 2px dashed #333; border-radius: 20px;">
+            <h2 style="font-family: 'Cinzel'; color: var(--accent); margin: 0; letter-spacing: 5px;">[EM OBRAS]</h2>
+            <p style="color: var(--text-dim); margin-top: 15px;">Os diagramas de defesa estão sendo reescritos nas estrelas.</p>
         </div>
 
         <div id="commonInputs">
@@ -118,7 +118,7 @@
 
         <div class="output-box">
             <div id="bbCodeDisplay">...</div>
-            <button class="btn btn-gold" onclick="copyResult()">Copiar BBCode</button>
+            <button class="btn btn-gold" onclick="copyResult()">Copiar Ritual de Dano</button>
         </div>
     </div>
 </div>
@@ -130,7 +130,8 @@
     function showPopup(t) { const p = document.getElementById('custom-popup'); document.getElementById('popup-text').innerText = t; p.classList.add('show'); setTimeout(() => p.classList.remove('show'), 2000); }
 
     function switchTab(t) { 
-        mode = t; document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        mode = t; 
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
         document.getElementById('tab' + t.charAt(0).toUpperCase() + t.slice(1)).classList.add('active');
         document.getElementById('inputsDmg').style.display = t === 'ataque' ? 'block' : 'none';
         document.getElementById('inputsDefesa').style.display = t === 'defesa' ? 'block' : 'none';
@@ -162,7 +163,7 @@
         const cont = document.getElementById(type + 'Container'); cont.innerHTML = ''; 
         dataStore[mode][currentIndex][type].forEach((item, i) => { 
             const div = document.createElement('div'); div.className = 'dynamic-row'; 
-            if(type === 'attributes') { div.innerHTML = `<div style="flex:1"><label>TIPO</label><select onchange="updateVal(${i},'attributes','name',this.value)"><option value="Inteligência" ${item.name==='Inteligência'?'selected':''}>INT</option><option value="Força" ${item.name==='Força'?'selected':''}>FOR</option><option value="Destreza" ${item.name==='Destreza'?'selected':''}>DES</option></select></div><div style="flex:1"><label>VALOR</label><input type="number" value="${item.val}" oninput="updateVal(${i},'attributes','val',this.value)"></div><div style="flex:1"><label>Bonus do atr</label><input type="number" value="${item.mult}" oninput="updateVal(${i},'attributes','mult',this.value)"></div>`; } 
+            if(type === 'attributes') { div.innerHTML = `<div style="flex:1"><label>TIPO</label><select onchange="updateVal(${i},'attributes','name',this.value)"><option value="Inteligência" ${item.name==='Inteligência'?'selected':''}>INT</option><option value="Força" ${item.name==='Força'?'selected':''}>FOR</option><option value="Destreza" ${item.name==='Destreza'?'selected':''}>DES</option></select></div><div style="flex:1"><label>VALOR</label><input type="number" value="${item.val}" oninput="updateVal(${i},'attributes','val',this.value)"></div><div style="flex:1"><label>Bonus do Atr</label><input type="number" value="${item.mult}" oninput="updateVal(${i},'attributes','mult',this.value)"></div>`; } 
             else if(type === 'aptitudes') { let opts = Object.keys(APT_DATA).map(k => `<option value="${k}" ${item.name===k?'selected':''}>${k}</option>`).join(''); div.innerHTML = `<div style="flex:2"><label>APTIDÃO</label><select onchange="updateAptName(${i}, this.value)">${opts}</select></div><div style="flex:1"><label>NÍVEL</label><input type="number" value="${item.lvl}" oninput="updateVal(${i},'aptitudes','lvl',this.value)"></div>`; } 
             else if(type === 'flats') { div.innerHTML = `<div style="flex:2"><label>NOME</label><input type="text" value="${item.name}" oninput="updateVal(${i},'flats','name',this.value)"></div><div style="flex:1"><label>VALOR</label><input type="number" value="${item.val}" oninput="updateVal(${i},'flats','val',this.value)"></div>`; }
             else if(type === 'percs') { div.innerHTML = `<div style="flex:2"><label>PASSIVA</label><input type="text" value="${item.name}" oninput="updateVal(${i},'percs','name',this.value)"></div><div style="flex:1"><label>%</label><input type="number" value="${item.val}" oninput="updateVal(${i},'percs','val',this.value)"></div><div style="flex:1.2"><label>ALVO</label><select onchange="updateVal(${i},'percs','target',this.value)"><option value="total" ${item.target==='total'?'selected':''}>DANO FINAL</option><option value="attr" ${item.target==='attr'?'selected':''}>DO ATTR</option></select></div>`; }
@@ -177,59 +178,43 @@
     function updateFullOutput() { 
         let atkLines = [];
         dataStore['ataque'].filter(c => c.enabled).forEach(c => {
+            // 1. Bloco de Atributos
             let attrRaw = c.attributes.reduce((a, b) => a + (b.val * b.mult), 0);
-            
-            // Cálculo dos bônus de atributo específicos
-            let attrBonusDetails = [];
-            let attrBonusSum = 0;
-            c.percs.filter(p => p.target === 'attr' && p.val > 0).forEach(p => {
-                let val = Math.floor(attrRaw * (p.val/100));
-                attrBonusSum += val;
-                attrBonusDetails.push(`${p.val}% de ${p.name}`);
-            });
+            let attrPercNames = c.percs.filter(p => p.target === 'attr' && p.val > 0).map(p => `${p.val}% de ${p.name}`).join(" + ");
+            let attrPercSum = c.percs.filter(p => p.target === 'attr' && p.val > 0).reduce((a,b) => a + b.val, 0);
+            let attrBlockVal = Math.floor(attrRaw * (1 + attrPercSum/100));
 
-            // Soma Bruta do Bloco de Atributos
-            let attrTotalBlock = attrRaw + attrBonusSum;
+            // 2. Primeira Soma (Base + Atributo)
+            let sub1 = c.base + attrBlockVal;
 
+            // 3. Segunda Soma (Aptidões + Fixos)
             let aptSum = c.aptitudes.reduce((a, b) => a + (b.lvl * b.bonus), 0);
             let flatSum = c.flats.reduce((a, b) => a + b.val, 0);
-            
-            // Modificadores de Dano Final
-            let percTotalMult = c.percs.filter(p => p.target === 'total').reduce((a, b) => a + b.val, 0);
+            let aptDetails = c.aptitudes.map(a => `${a.lvl * a.bonus} ${a.name.toLowerCase()}`).concat(c.flats.map(f => `${f.val} ${f.name.toLowerCase()}`)).join(" + ");
+            let sub2 = sub1 + aptSum + flatSum;
+
+            // 4. Multiplicador de Dano Final
+            let finalPercNames = c.percs.filter(p => p.target === 'total' && p.val > 0).map(p => `${p.val}% ${p.name.toLowerCase()}`).join(" + ");
+            let finalPercSum = c.percs.filter(p => p.target === 'total' && p.val > 0).reduce((a,b) => a + b.val, 0);
+            let sub3 = Math.floor(sub2 * (1 + finalPercSum / 100));
+
+            // 5. Hiperconjuração (Multiplicador Final de Energia)
             let hiperPerc = (c.hiper - 1) * 20;
-            
-            // Montante Bruto Total (Base + Atributos Combinados + Aptidões + Fixos)
-            let rawTotal = c.base + attrTotalBlock + aptSum + flatSum;
-            
-            // Aplicar Multiplicadores Finais
-            let total = rawTotal * (1 + ((percTotalMult + hiperPerc) / 100));
-            
+            let currentTotal = Math.floor(sub3 * (1 + hiperPerc / 100));
+
+            // 6. Crítico/Kokusen
             let mult = 1, multLabel = "";
-            if(c.kokusen) { mult = 2.5; multLabel = " x 2,5 Kokusen"; } else if(c.crit) { mult = 2; multLabel = " x 2 Crítico"; }
-            total *= mult;
+            if(c.kokusen) { mult = 2.5; multLabel = " x 2.5 Kokusen"; } else if(c.crit) { mult = 2; multLabel = " x 2 Crítico"; }
+            currentTotal *= mult;
 
-            // --- CONSTRUÇÃO DO BBCODE DISCRIMINADO ---
-            let p = [`${c.base} base`];
-
-            // Bloco de Atributo Discriminado: (Valor + % Passiva = Total)
-            if (attrRaw > 0) {
-                if (attrBonusSum > 0) {
-                    p.push(`[${attrRaw} atributos + (${attrBonusDetails.join(" + ")}) = ${attrTotalBlock}]`);
-                } else {
-                    p.push(`${attrRaw} atributos`);
-                }
-            }
-
-            c.aptitudes.forEach(a => { if(a.lvl * a.bonus > 0) p.push(`${a.lvl * a.bonus} ${a.name.toLowerCase()}`); });
-            c.flats.forEach(f => { if(f.val > 0) p.push(`${f.val} ${f.name.toLowerCase()}`); });
-
-            // Bônus de Dano Final no fim da lista interna
-            c.percs.filter(pr => pr.target === 'total' && pr.val > 0).forEach(pr => {
-                p.push(`${pr.val}% ${pr.name.toLowerCase()}`);
-            });
-            if(c.hiper > 1) p.push(`${hiperPerc}% hiperconjuração x${c.hiper}`);
-
-            atkLines.push(`${Math.floor(total).toLocaleString('pt-BR')} de dano do ${c.name} (${p.join(" + ")}${multLabel})`);
+            // CONSTRUÇÃO DA STRING DISCRIMINADA
+            let attrStr = attrPercSum > 0 ? `[${attrRaw} atributos + ${attrPercNames} = ${attrBlockVal}]` : `${attrRaw} atributos`;
+            let strBaseAttr = `(${c.base} base + ${attrStr} = ${sub1})`;
+            let strApt = aptDetails ? ` + ${aptDetails} = (${sub2}${finalPercSum > 0 ? ' + ' + finalPercNames : ''})` : ` = (${sub1}${finalPercSum > 0 ? ' + ' + finalPercNames : ''})`;
+            let strHiper = hiperPerc > 0 ? ` + ${hiperPerc}% hiperconjuração x${c.hiper}` : "";
+            
+            let finalOutput = `${Math.floor(currentTotal).toLocaleString('pt-BR')} de dano do ${c.name} ((${strBaseAttr}${strApt})${strHiper}${multLabel})`;
+            atkLines.push(finalOutput);
         });
 
         document.getElementById('bbCodeDisplay').innerHTML = atkLines.join("; <br>") || "...";
@@ -237,7 +222,7 @@
             let res = document.getElementById('bbCodeDisplay').innerText.split(' ')[0];
             document.getElementById('valTotal').innerText = res || "0";
         }
-        localStorage.setItem('GA_SAVE_V11', JSON.stringify(dataStore));
+        localStorage.setItem('GA_RITUAL_SAVE', JSON.stringify(dataStore));
     }
 
     function renderSidebar() { 
@@ -252,11 +237,15 @@
         }); 
     }
 
-    function deleteDirect(i) { dataStore[mode].splice(i, 1); if(currentIndex === i) { currentIndex = -1; document.getElementById('editor').style.display = 'none'; } renderSidebar(); showPopup("Removido!"); }
+    function deleteDirect(i) { dataStore[mode].splice(i, 1); if(currentIndex === i) { currentIndex = -1; document.getElementById('editor').style.display = 'none'; } renderSidebar(); showPopup("Ação Removida!"); }
     function toggleEnabled(i) { dataStore[mode][i].enabled = !dataStore[mode][i].enabled; updateFullOutput(); }
-    function copyResult() { navigator.clipboard.writeText(document.getElementById('bbCodeDisplay').innerText.replace(/\n/g, " ")); showPopup("Copiado!"); }
+    function copyResult() { 
+        let text = document.getElementById('bbCodeDisplay').innerText;
+        navigator.clipboard.writeText(text.replace(/\n/g, " ")); 
+        showPopup("Ritual Copiado!"); 
+    }
     
-    window.onload = () => { const s = localStorage.getItem('GA_SAVE_V11'); if(s) dataStore = JSON.parse(s); renderSidebar(); };
+    window.onload = () => { const s = localStorage.getItem('GA_RITUAL_SAVE'); if(s) dataStore = JSON.parse(s); renderSidebar(); };
 </script>
 </body>
 </html>
